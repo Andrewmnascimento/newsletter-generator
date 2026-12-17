@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fixtures do validador
 
-## Getting Started
+Respostas de exemplo do Gemini (`RespostaGemini`) para testar o validador.
+Esta tabela é a **especificação**: os resultados esperados foram calculados à mão,
+antes de qualquer código de validação existir.
 
-First, run the development server:
+## Cenário fixo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- O usuário enviou 6 links (ids 1 a 6).
+- O fetch do **2** falhou antes do Gemini, então o Gemini recebeu **1, 3, 4, 5 e 6**.
+- Lista de enviados nos testes: `[1, 3, 4, 5, 6]` (fica no teste, fora dos JSONs).
+- O `01-valido.json` é o modelo: usados 1, 3, 5, 6; marcado como inacessível 4.
+- Cada fixture é uma cópia do 01 com **um único defeito**
+  (conferir com `diff` contra o 01).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Regras
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **R1:** o schema do type deve ser seguido à risca.
+- **R2:** nenhuma seção deve estar vazia; se houver, é removida.
+- **R3:** a concatenação dos ids usados com os marcados tem que ser exatamente igual aos
+  enviados (**PENDENTE reescrever:** ordem não importa; cada id enviado exatamente uma vez).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Resultados esperados
 
-## Learn More
+| Arquivo | Defeito em relação ao 01 | Esperado | Regra |
+|---|---|---|---|
+| `01-valido.json` | nenhum, é o modelo | aceito | nenhuma |
+| `02-secao-vazia-titulo-vazio.json` | uma seção com `"resumos": []` e `"tituloSecao": ""` (os ids continuam presentes nas outras seções) | aceito, e a seção vazia é removida da saída | R2 |
+| `03-id3-resumo-e-inacessivel.json` | o id 3 num resumo **e** em `idFontesInacessiveis` | rejeitado | R3 |
+| `04-sem-campo-idFontesInacessiveis.json` | campo `idFontesInacessiveis` ausente | rejeitado | R1 |
+| `05-id12-inexistente-nos-resumos.json` | aparece o id 12 nos resumos, que não existe em lugar nenhum | rejeitado | R3 |
+| `06-id2-nunca-enviado-nos-resumos.json` | aparece o id 2 nos resumos: existe entre os links do usuário, mas nunca foi enviado ao Gemini | rejeitado | R3 |
+| `07-id4-ausente-em-todos-os-lugares.json` | o id 4 não aparece em nenhum lugar (nem em resumo, nem em marcados) | rejeitado | R3 |
+| `08-id3-em-dois-resumos.json` | o id 3 aparece em dois resumos | rejeitado | R3 |
 
-To learn more about Next.js, take a look at the following resources:
+## Por que existem o 05 e o 06
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Um validador que confere os ids contra os links que o **usuário mandou** (1 a 6) rejeita o 05
+(o 12 não está lá) mas **aceita** o 06 (o 2 está lá). Só o 06 prova que a comparação é feita
+contra a lista **enviada ao Gemini** (1, 3, 4, 5, 6).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Como conferir
 
-## Deploy on Vercel
+- `diff 01-valido.json <arquivo>` mostra só a mudança (um defeito por arquivo).
+- Cada arquivo precisa ser JSON válido (mesmo o 04, que viola só o schema).
+- Os testes dizem o resultado esperado de cada linha; vermelho por erro de caminho ou de
+  leitura de arquivo não conta como vermelho "pelo motivo certo".
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## A conferir antes de confiar nesta tabela
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- A coluna "Regra" foi montada a partir das regras R1 a R3 atuais; confira linha a linha.
+- A R3 ainda precisa de reescrita (ver acima).
