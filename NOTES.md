@@ -38,6 +38,7 @@ cola no Substack/Beehiiv com a formatação intacta (a confirmar).
 - **Descartado:** análise por densidade de links (a Wikipédia deu 5,37 links/1000 e a home 4,19;
   não separa artigo de listagem). Fallback sem filtro quando dá 4xx (4xx falha direto).
 - **Paywall com texto longo passa de propósito:** o Gemini o marca em `idFontesInacessiveis`.
+- Testes são feitos com base num par de fixtures input-output que é verificado pelo vitest.
 
 ## Fluxo
 
@@ -52,9 +53,9 @@ cola no Substack/Beehiiv com a formatação intacta (a confirmar).
 
 ## Regras do validador (ele também limpa)
 
-- **R1:** o schema do type deve ser seguido à risca (Zod).
+- **R1:** o schema do type deve ser seguido à risca pela resposta, incluindo a syntax correta da linguagem JSON (Zod).
 - **R2:** nenhuma seção deve estar vazia; se houver, é removida.
-- **R3:** cada id enviado deve aparecer uma unica vez na resposta 
+- **R3:** cada id enviado deve aparecer uma unica vez na resposta e nenhum id que não foi enviado deve estar na resposta
 
 Ordem de execução: R1, R2, R3 (o fixture 04 precisa do schema antes de tudo).
 
@@ -114,8 +115,8 @@ Saída consciente na semana 4 se não houver entregável.
 
 ## Estado atual (preencher)
 
-- R3 Reescrita
+- Novo projeto limpo com o essencial desenvolvido no projeto anterior
 
 ## Próximo passo (preencher)
 
-- Criar os testes com as fixtures 
+- Configurar o Vitest 
