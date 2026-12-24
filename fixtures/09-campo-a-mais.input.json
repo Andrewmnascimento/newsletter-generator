@@ -1,0 +1,45 @@
+{
+  "subtitulo": "um substitulo aqui fi",
+  "secoes": [
+    {
+      "tituloSecao": "secao 1",
+      "resumos": [
+        {
+          "tituloResumo": {
+            "tituloLink": "noticia 1",
+            "idSrc": 1
+          },
+          "corpo": "um resumin dessa noticia"
+        },
+        {
+          "tituloResumo": {
+            "tituloLink": "noticia 3",
+            "idSrc": 3
+          },
+          "corpo": "um resumin dessa noticia"
+        }
+      ]
+    },
+    {
+      "tituloSecao": "secao 2",
+      "resumos": [
+        {
+          "tituloResumo": {
+            "tituloLink": "noticia 5",
+            "idSrc": 5
+          },
+          "corpo": "um resumin dessa noticia"
+        },
+        {
+          "tituloResumo": {
+            "tituloLink": "noticia 6",
+            "idSrc": 6
+          },
+          "corpo": "um resumin dessa noticia"
+        }
+      ]
+    }
+  ],
+  "idFontesInacessiveis":[4],
+  "campo a mais": "string do campo a mais"
+}

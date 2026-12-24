@@ -39,6 +39,7 @@ cola no Substack/Beehiiv com a formatação intacta (a confirmar).
   não separa artigo de listagem). Fallback sem filtro quando dá 4xx (4xx falha direto).
 - **Paywall com texto longo passa de propósito:** o Gemini o marca em `idFontesInacessiveis`.
 - Testes são feitos com base num par de fixtures input-output que é verificado pelo vitest.
+- Uma seção vazia é aquela que não tem resumos
 
 ## Fluxo
 
@@ -115,8 +116,9 @@ Saída consciente na semana 4 se não houver entregável.
 
 ## Estado atual (preencher)
 
-- Novo projeto limpo com o essencial desenvolvido no projeto anterior
-
+- Projeto novo com 8 fixtures em pares, o teste que os lê (toMatchObject) e o validador de mentira.
+- Resultado: só o 01 verde. O 02 falha pela R2 (seção vazia), o 04 pela R1 (schema) e o 03, 05, 06, 07 e 08 pela R3.
+- Ainda não existe nenhuma regra implementada.
 ## Próximo passo (preencher)
 
-- Configurar o Vitest 
+Escrever o briefing para o agente da R1 (Zod), com assinatura, texto final das regras, cenário, o que ele pode ou não tocar e o critério de pronto.
