@@ -1,4 +1,4 @@
-import { RespostaGeminiZod } from "./newsletter";
+import { RespostaGeminiSchema } from "./newsletter";
 import type { ValidatorResponse } from "./validatorResponse";
 import { removerSecoesVazias } from "./resumirSecoesVazias";
 
@@ -10,7 +10,7 @@ export const validator = (input: string, sent: number[]): ValidatorResponse => {
     return { ok: false, brokenRule: 1 }
   }
   // Validate with Zod schema
-  const result = RespostaGeminiZod.safeParse(resposta);
+  const result = RespostaGeminiSchema.safeParse(resposta);
   if (!result.success) {
     return { ok: false, brokenRule: 1 }
   }

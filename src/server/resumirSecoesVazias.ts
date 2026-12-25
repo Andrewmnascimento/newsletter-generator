@@ -1,10 +1,10 @@
-import { RespostaGeminiSchema } from './newsletter';
+import { RespostaGemini } from './newsletter';
 
-export function removerSecoesVazias(obj: RespostaGeminiSchema): RespostaGeminiSchema {
+export function removerSecoesVazias(obj: RespostaGemini): RespostaGemini {
   return {
     ...obj,
     secoes: obj.secoes.filter(
-      (secao) => Array.isArray(secao.resumos) && secao.resumos.length > 0
+      (secao) => secao.resumos.length > 0
     ),
   };
 }
