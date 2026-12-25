@@ -31,6 +31,13 @@ antes de qualquer código de validação existir.
 | `06-id2-nunca-enviado-nos-resumos.json` | aparece o id 2 nos resumos: existe entre os links do usuário, mas nunca foi enviado ao Gemini | rejeitado | R3 |
 | `07-id4-ausente-em-todos-os-lugares.json` | o id 4 não aparece em nenhum lugar (nem em resumo, nem em marcados) | rejeitado | R3 |
 | `08-id3-em-dois-resumos.json` | o id 3 aparece em dois resumos | rejeitado | R3 |
+| `09-campo-a-mais.json` | campo extra `"campo a mais"` no topo da resposta | rejeitado | R1 |
+| `10-tipo-errado-aninhado.json` | `idSrc` com tipo errado (string em vez de número) | rejeitado | R1 |
+| `11-campo-aninhado-ausente.json` | campo `idSrc` ausente no objeto `tituloResumo` | rejeitado | R1 |
+| `12-campo-a-mais-secao.json` | campo extra `"campo a mais"` dentro de objeto de seção | rejeitado | R1 |
+| `13-campo-a-mais-resumo.json` | campo extra `"campo a mais"` dentro de objeto de resumo | rejeitado | R1 |
+| `14-campo-a-mais-tituloResumo.json` | campo extra `"campo a mais"` dentro de objeto `tituloResumo` | rejeitado | R1 |
+| `011-outroValido.json` | resposta válida com 3 seções e `idFontesInacessiveis:[4]` | aceito | — |
 
 ## Por que existem o 05 e o 06
 
