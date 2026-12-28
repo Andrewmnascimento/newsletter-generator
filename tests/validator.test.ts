@@ -52,3 +52,56 @@ it.each(casos)('processa $nome corretamente', ({ input, expected }) => {
   const validado: ValidatorResponse = validator(input, [1, 3, 4, 5, 6]);
   expect(validado).toMatchObject(expected);
 })
+
+it('teste fixture 01, sent [1, 3, 4, 5, 6, 7]', () => {
+  const validado: ValidatorResponse = validator(inputs["../fixtures/01-valido.input.json"], [1, 3, 4, 5, 6, 7]);
+  expect(validado).toMatchObject({ ok: false, brokenRule: 3 });
+})
+
+it('teste fixture 01, sent [1, 3, 5, 6]', () => {
+  const validado: ValidatorResponse = validator(inputs["../fixtures/01-valido.input.json"], [1, 3, 5, 6]);
+  expect(validado).toMatchObject({ ok: false, brokenRule: 3 });
+})
+
+it('teste para R3 , input valido', () => {
+  const caso = JSON.stringify({
+    subtitulo: "um subtitulo",
+    secoes: [
+      {
+        tituloSecao: "secao 1",
+        resumos: [
+          {
+            tituloResumo: {
+              tituloLink: "noticia 2",
+              idSrc: 2
+            },
+            corpo: "um resumin"
+          },
+          {
+            tituloResumo: {
+              tituloLink: "noticia 3",
+              idSrc: 3
+            },
+            corpo: "um resumin"
+          }
+        ]
+      },
+      {
+        tituloSecao: "secao 2",
+        resumos: [
+          {
+            tituloResumo: {
+              tituloLink: "noticia 7",
+              idSrc: 7
+            },
+            corpo: "um resumin"
+          }
+        ]
+      }
+    ],
+    idFontesInacessiveis:[]
+    })
+  const validado: ValidatorResponse = validator(caso, [2, 3, 7]);
+  expect(validado).toMatchObject({ ok: true, output: JSON.parse(caso)});
+})
+

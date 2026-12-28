@@ -60,6 +60,12 @@ cola no Substack/Beehiiv com a formatação intacta (a confirmar).
 
 Ordem de execução: R1, R2, R3 (o fixture 04 precisa do schema antes de tudo).
 
+## Rotas
+| Rota | Método | Entrada | Saída de Sucesso
+|---|---|---|---|
+| /api/generate | POST | { links: string[] } | { newsletter : Newsletter }
+
+
 ## Cenário de teste fixo
 
 6 links enviados pelo usuário. O fetch do **2** falhou antes do Gemini, então o Gemini

@@ -1,5 +1,7 @@
 // R3: Each submitted ID must appear exactly once in the response,
 // and no ID that was not submitted should be included in the response.
+import { RespostaGemini } from "./newsletter";
+
 export const validarRegra3 = (obj: RespostaGemini, sent: number[]): { ok: true } | { ok: false, brokenRule: 3 } => {
   // Collect all idSrc from all resumos
   const idsDoResumo: number[] = [];
