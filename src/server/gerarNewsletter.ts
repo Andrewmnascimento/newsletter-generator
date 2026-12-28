@@ -26,6 +26,8 @@ export type NewsletterGerada = {
 export type GerarNewsletterOpcoes = {
   gerarComGemini?: (prompt: string) => Promise<string>;
   geminiApiKey?: string;
+  newsletterName?: string;
+  includeDateInTitle?: boolean;
 };
 
 export async function gerarNewsletter(
@@ -113,7 +115,7 @@ export async function gerarNewsletter(
 
       const ai = new GoogleGenAI({ apiKey: geminiApiKey });
       const resposta = await ai.models.generateContent({
-        model: "gemini-helium",
+        model: "gemini-3.5-flash-lite",
         contents: prompt,
         config: {
           responseMimeType: "application/json",
@@ -165,7 +167,12 @@ export async function gerarNewsletter(
     .filter((url): url is string => url !== undefined);
 
   const newsletter: NewsletterGerada = {
-    titulo: "TL;DR",
+    titulo: [
+      opcoes?.newsletterName ?? "TL;DR",
+      ...(opcoes?.includeDateInTitle
+        ? [new Date().toISOString().slice(0, 10)]
+        : []),
+    ].join(" "),
     corpo: {
       subtitulo: validacao.output.subtitulo,
       secoes,

@@ -73,6 +73,8 @@ const getSafeHref = (url: string): string | null => {
 
 export const NewsletterForm = () => {
   const [rawLinks, setRawLinks] = useState("");
+  const [newsletterName, setNewsletterName] = useState("");
+  const [includeDateInTitle, setIncludeDateInTitle] = useState(false);
   const [newsletter, setNewsletter] = useState<Newsletter | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -101,7 +103,11 @@ export const NewsletterForm = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ links }),
+        body: JSON.stringify({
+          links,
+          newsletterName: newsletterName.trim(),
+          includeDateInTitle,
+        }),
       });
       const data: unknown = await response.json().catch(() => null);
 
@@ -167,6 +173,26 @@ export const NewsletterForm = () => {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        <label className="block">
+          <span className="mb-1 block">Nome da newsletter</span>
+          <input
+            type="text"
+            value={newsletterName}
+            onChange={(event) => setNewsletterName(event.target.value)}
+            required
+            disabled={loading}
+            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500"
+          />
+        </label>
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={includeDateInTitle}
+            onChange={(event) => setIncludeDateInTitle(event.target.checked)}
+            disabled={loading}
+          />
+          <span>Adicionar a data de hoje ao título</span>
+        </label>
         <textarea
           placeholder="Cole um link por linha (5 a 10 links)"
           value={rawLinks}

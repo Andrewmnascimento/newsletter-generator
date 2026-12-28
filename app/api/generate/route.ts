@@ -20,7 +20,11 @@ export async function POST(request: Request) {
 
   const jinaKey = process.env.JINA_KEY || "";
   const geminiApiKey = process.env.GEMINI_API_KEY || "";
-  const resultado = await gerarNewsletter(validation.links, jinaKey, { geminiApiKey });
+  const resultado = await gerarNewsletter(validation.links, jinaKey, {
+    geminiApiKey,
+    newsletterName: validation.newsletterName,
+    includeDateInTitle: validation.includeDateInTitle,
+  });
 
   if (!resultado.ok) {
     return NextResponse.json({ error: resultado.error }, { status: resultado.status });
